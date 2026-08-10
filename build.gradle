@@ -1,0 +1,30 @@
+plugins {//adds new capabilituies to the  project
+    id 'java'//it tells that this is a java project without it build.gradle will not work as it dont know how to compile java files;
+    id 'org.springframework.boot' version '3.5.5' //it teaches gradle how to run spring boot applications  and that 3.5.5 os version of spring we use it helps in gradle boot run without it boot run doesnot exist;
+    id 'io.spring.dependency-management' version '1.1.7'//it makes sure that all dependencies work together as spring boot has many dependencies and they need to work together so this plugin makes sure that all dependencies are compatible with each other;
+}
+
+group = 'com.univest'//this is group name of the project  which is used to identify the project
+version = '0.0.1-SNAPSHOT'//this is basically version of project 
+
+java {//this tells gradle compile th project using java 17 even if the system has any other jdk use jaav 17;
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {//its basically database from where gradle will download dependencied we want
+	mavenCentral()
+}
+
+dependencies {//these are libraries which r project uses
+    implementation 'org.springframework.boot:spring-boot-starter-web'//it gives @RestController and @RequestMapping and other annotations which are used to create rest api's
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'//it gives @Entity,hibernat,jpa and @Repository and other annotations which are used to create database entities and repositories
+implementation 'org.springframework.boot:spring-boot-starter-validation'//it gives notblank,size like annotations;
+    runtimeOnly 'org.postgresql:postgresql'//it allows java to coomunitate with database
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'//it gives us junit and mockmvc and like annotations for testing;
+}
+tasks.named('test') {
+	useJUnitPlatform()
+}//it tells gradle that we will run tests usingjunit platform and not junit 4 or any other testing framework;
