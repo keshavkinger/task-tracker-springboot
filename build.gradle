@@ -22,6 +22,10 @@ dependencies {//these are libraries which r project uses
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'//it gives @Entity,hibernat,jpa and @Repository and other annotations which are used to create database entities and repositories
 implementation 'org.springframework.boot:spring-boot-starter-validation'//it gives notblank,size like annotations;
     runtimeOnly 'org.postgresql:postgresql'//it allows java to coomunitate with database
+implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+    implementation 'org.springframework.boot:spring-boot-starter-security'//it allows spring to automaatically have security
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'//it gives us junit and mockmvc and like annotations for testing;
 }
